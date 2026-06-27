@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #e2e8f0;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+  }
+
+  .dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --card-bg: #1e293b;
+    --nav-bg: rgba(15, 23, 42, 0.95);
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    @apply bg-orange-500 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-orange-500 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-orange-600;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+      px-6 py-3
+      rounded-xl
+      bg-orange-500
+      text-white
+      font-semibold
+      hover:bg-orange-600
+      active:scale-95
+      transition-all
+      duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+      px-6 py-3
+      rounded-xl
+      bg-slate-100
+      dark:bg-slate-800
+      text-slate-700
+      dark:text-slate-300
+      font-semibold
+      hover:bg-slate-200
+      dark:hover:bg-slate-700
+      active:scale-95
+      transition-all
+      duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+      px-4 py-2
+      rounded-lg
+      text-slate-600
+      dark:text-slate-400
+      hover:bg-slate-100
+      dark:hover:bg-slate-800
+      transition-all
+      duration-200;
+  }
+
+  .card {
+    @apply bg-white
+      dark:bg-slate-800
+      rounded-2xl
+      border
+      border-slate-200
+      dark:border-slate-700
+      shadow-sm
+      hover:shadow-md
+      transition-all
+      duration-300;
+  }
+
+  .input {
+    @apply w-full
+      px-4 py-3
+      rounded-xl
+      bg-slate-50
+      dark:bg-slate-800
+      border
+      border-slate-200
+      dark:border-slate-600
+      text-slate-900
+      dark:text-slate-100
+      placeholder-slate-400
+      dark:placeholder-slate-500
+      focus:outline-none
+      focus:ring-2
+      focus:ring-orange-500
+      transition-all
+      duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-slate-900 dark:text-white;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-orange-500 to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply backdrop-blur-md
+      bg-white/80
+      dark:bg-slate-900/80
+      border
+      border-white/20
+      dark:border-white/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e293b 50%,
+    #0f172a 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper-pagination-bullet {
+  @apply bg-slate-300 dark:bg-slate-600;
+}
+
+.swiper-pagination-bullet-active {
+  @apply bg-orange-500;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #f97316 !important;
+}

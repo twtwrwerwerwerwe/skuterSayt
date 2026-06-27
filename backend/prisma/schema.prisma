@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id              String    @id @default(uuid())
+  name            String
+  slug            String    @unique
+  description     String
+  price           Float
+  originalPrice   Float?
+  quantity        Int       @default(0)
+  sold            Int       @default(0)
+  cartCount       Int       @default(0)
+  images          String[]
+  enginePower     String
+  country         String
+  maxSpeed        String
+  tireSize        String
+  isBestseller    Boolean   @default(false)
+  isPromotion     Boolean   @default(false)
+  promoPrice      Float?
+  promoBonus      String?
+  promoBonusImage String?
+  promoExpiresAt  DateTime?
+  paymentMethods  String[]  @default(["cash", "card"])
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  installmentPlans InstallmentPlan[]
+  orderItems       OrderItem[]
+  reviews          Review[]
+}
+
+model InstallmentPlan {
+  id        String  @id @default(uuid())
+  months    Int
+  monthly   Float
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id            String      @id @default(uuid())
+  firstName     String
+  lastName      String
+  phone         String
+  address       String
+  totalPrice    Float
+  status        OrderStatus @default(PENDING)
+  telegramMsgId Int?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  items OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  productId String
+  author    String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
